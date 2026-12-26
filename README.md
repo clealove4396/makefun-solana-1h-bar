@@ -1,8 +1,8 @@
 # Solana 1H Bar — Breadth-Gated Relative Strength
 
 [![make.fun competition](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
-[![make.fun rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/rank.svg?repo=clealove4396/makefun-solana-1h-bar)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
-[![make.fun reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/reward.svg?repo=clealove4396/makefun-solana-1h-bar)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
+[![make.fun rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/clealove4396/makefun-solana-1h-bar/rank.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
+[![make.fun reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/clealove4396/makefun-solana-1h-bar/reward.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
 
 Entry for the make.fun bounty
 [u-bryanphan-solana-1h-bar-paper-00ada55c](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
@@ -45,7 +45,7 @@ stays in cash.
   challenger beats it by a clear margin, or when it turns weak outright.
 - Cooldowns bench a stopped-out name for 12 bars (8 after score/rotation
   exits) so a failed name is not bought straight back.
-- Scheduled rebalances run every 6 bars, with a 6%-of-equity hysteresis
+- Scheduled rebalances run every 6 bars, with a 5.5%-of-equity hysteresis
   band so small weight drift is not churned into fees.
 - Two exposure brakes: drawdown past 4% from the equity peak cuts exposure
   progressively, and market-wide hourly volatility above ~2.5% scales

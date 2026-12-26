@@ -18,7 +18,7 @@ const NAME_CAP = 0.235; // per-symbol ceiling, fraction of equity
 const FLOOR_EXPOSURE = 0.12; // invested fraction when nothing trends
 const CEIL_EXPOSURE = 0.96; // invested fraction when everything trends
 const REBALANCE_EVERY = 6; // bars between scheduled rebalances
-const HYSTERESIS = 0.06; // ignore weight drift inside this band (of equity)
+const HYSTERESIS = 0.055; // ignore weight drift inside this band (of equity); slightly tighter so stale weights correct sooner without churn
 const HARD_STOP = 0.045; // exit if down this far from average cost
 const TRAIL_FLOOR = 0.045; // trailing stop is at least this wide ...
 const TRAIL_VOL_MULT = 4.5; // ... or this many hourly sigmas, whichever is wider
@@ -150,7 +150,9 @@ function onBatch(state: BarsState, batch: Batch): OrderInput[] {
 
   const equity = Number(state.equity) / 1e6;
   const cash = Number(state.cash) / 1e6;
-  if (equity <= 0) return [];
+  // NaN fails every <= comparison, so check finiteness explicitly: a
+  // malformed equity/cash must idle the bot, not size orders off NaN.
+  if (!Number.isFinite(equity) || !Number.isFinite(cash) || equity <= 0) return [];
   peakEquity = Math.max(peakEquity, equity);
   const drawdown = peakEquity > 0 ? (peakEquity - equity) / peakEquity : 0;
 
